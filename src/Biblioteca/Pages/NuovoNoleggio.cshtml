@@ -1,4 +1,83 @@
 ﻿@page
 @model Biblioteca.Pages.NuovoNoleggioModel
 @{
+    ViewData["Title"] = "Nuovo noleggio";
 }
+
+<h1>Nuovo noleggio</h1>
+
+@if (TempData["Messaggio"] != null)
+{
+    <div class="alert alert-success">@TempData["Messaggio"]</div>
+}
+@if (TempData["Errore"] != null)
+{
+    <div class="alert alert-danger">@TempData["Errore"]</div>
+}
+
+@* Ricerca: GET, i testi finiscono nell'indirizzo e li legge OnGet *@
+<form method="get">
+    <p>
+        Utente (nome, cognome o tessera):
+        <input asp-for="CercaUtente" />
+    </p>
+    <p>
+        Libro (titolo, autore o ISBN):
+        <input asp-for="CercaLibro" />
+    </p>
+    <button>Cerca</button>
+</form>
+
+<hr />
+
+@* Scelta e creazione: POST su OnPostNoleggia *@
+<form method="post" asp-page-handler="Noleggia">
+    <input type="hidden" name="CercaUtente" value="@Model.CercaUtente" />
+    <input type="hidden" name="CercaLibro" value="@Model.CercaLibro" />
+
+    <h2>Utente</h2>
+    @if (Model.Utenti.Count == 0)
+    {
+        <p>Nessun utente. Cerca per nome, cognome o tessera.</p>
+    }
+    else
+    {
+        <table border="1" cellpadding="4">
+            <tr><th></th><th>Tessera</th><th>Cognome</th><th>Nome</th><th>Stato</th></tr>
+            @foreach (var u in Model.Utenti)
+            {
+                <tr>
+                    <td><input type="radio" name="idUtente" value="@u.IdUtente" /></td>
+                    <td>@u.CodiceTessera</td>
+                    <td>@u.Cognome</td>
+                    <td>@u.Nome</td>
+                    <td>@(u.Attivo ? "attivo" : "NON attivo")</td>
+                </tr>
+            }
+        </table>
+    }
+
+    <h2>Libro</h2>
+    @if (Model.Libri.Count == 0)
+    {
+        <p>Nessun libro. Cerca per titolo, autore o ISBN.</p>
+    }
+    else
+    {
+        <table border="1" cellpadding="4">
+            <tr><th></th><th>ISBN</th><th>Titolo</th><th>Autore</th><th>Disponibili</th></tr>
+            @foreach (var l in Model.Libri)
+            {
+                <tr>
+                    <td><input type="radio" name="idLibro" value="@l.IdLibro" /></td>
+                    <td>@l.ISBN</td>
+                    <td>@l.Titolo</td>
+                    <td>@l.Autore</td>
+                    <td>@l.CopieDisponibili</td>
+                </tr>
+            }
+        </table>
+    }
+
+    <p><button>Crea noleggio</button></p>
+</form>

@@ -1,0 +1,44 @@
+﻿@page
+@model Biblioteca.Pages.DisponibiliModel
+@{
+    ViewData["Title"] = "Libri disponibili";
+}
+
+<h1>Libri disponibili</h1>
+
+@* asp-route-Filtro va in query string (?Filtro=...) perché il @page non ha segnaposti *@
+<p>
+    Mostra:
+    <a asp-page="/Disponibili">Tutti</a> |
+    <a asp-page="/Disponibili" asp-route-Filtro="disponibili">Solo disponibili</a> |
+    <a asp-page="/Disponibili" asp-route-Filtro="prestito">Solo in prestito</a>
+</p>
+
+@if (Model.Libri.Count == 0)
+{
+    <p>Nessun libro da mostrare.</p>
+}
+else
+{
+    <table border="1" cellpadding="4">
+        <tr>
+            <th>Titolo</th>
+            <th>Autore</th>
+            <th>ISBN</th>
+            <th>Totali</th>
+            <th>In prestito</th>
+            <th>Disponibili</th>
+        </tr>
+        @foreach (var l in Model.Libri)
+        {
+            <tr>
+                <td>@l.Titolo</td>
+                <td>@l.Autore</td>
+                <td>@l.ISBN</td>
+                <td>@l.CopieTotali</td>
+                <td>@l.CopieInPrestito</td>
+                <td>@(l.CopieDisponibili == 0 ? "esaurito" : l.CopieDisponibili.ToString())</td>
+            </tr>
+        }
+    </table>
+}

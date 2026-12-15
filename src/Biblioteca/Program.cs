@@ -1,7 +1,14 @@
+using Biblioteca.Services;
+using Bilioteca.Services;
+
 var builder = WebApplication.CreateBuilder(args);
+
+Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddScoped<DbService>();
+builder.Services.AddScoped<NoleggiService>();
 
 var app = builder.Build();
 
