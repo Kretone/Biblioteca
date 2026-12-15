@@ -1,0 +1,15 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="col-12 col-md-6 mx-auto text-center">
+    <h1 class="h3 mb-4">Servizi Bibliotecari</h1>
+
+       <div class="d-grid gap-3">
+        <a class="btn btn-outline-dark btn-lg" asp-page="/NuovoNoleggio">Nuovo Noleggio</a>
+        <a class="btn btn-outline-dark btn-lg" asp-page="/InCorso">Noleggi In Corso</a>
+        <a class="btn btn-outline-dark btn-lg" asp-page="/Disponibili">Libri Disponibili</a>
+    </div>
+</div>
