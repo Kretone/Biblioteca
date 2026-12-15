@@ -114,5 +114,32 @@ namespace Biblioteca.Services
         ORDER BY l.Titolo");
             return libri.ToList();
         }
+        // Noleggi non ancora restituiti
+        public async Task<List<Noleggio>> GetInCorso()
+        {
+            var conn = await _db.GetConnection();
+            var noleggi = await conn.QueryAsync<Noleggio>(@"
+            SELECT n.IdNoleggio, u.Cognome, u.Nome, l.Titolo,
+                n.DataNoleggio, n.DataScadenza, n.DataRestituzione
+            FROM dbo.Noleggi n
+            OIN dbo.Utenti u ON u.IdUtente = n.IdUtente
+            JOIN dbo.Libri  l ON l.IdLibro  = n.IdLibro
+            WHERE n.DataRestituzione IS NULL
+            ORDER BY n.DataScadenza");
+            return noleggi.ToList();
+        }
+
+        // Restituzione: salva la data di oggi. true se fatta, false se il noleggio non esiste o era già chiuso
+        public async Task<bool> Restituisci(int idNoleggio)
+        {
+            var conn = await _db.GetConnection();
+            int righe = await conn.ExecuteAsync(@"
+        UPDATE dbo.Noleggi
+        SET DataRestituzione = CAST(GETDATE() AS DATE)
+        WHERE IdNoleggio = @idNoleggio
+        AND DataRestituzione IS NULL",
+                new { idNoleggio });
+            return righe > 0;
+        }
     }
 }
