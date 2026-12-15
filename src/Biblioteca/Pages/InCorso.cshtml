@@ -1,4 +1,57 @@
 ﻿@page
 @model Biblioteca.Pages.InCorsoModel
 @{
+    ViewData["Title"] = "Noleggi in corso";
+}
+
+<h1>Noleggi in corso</h1>
+
+@if (TempData["Messaggio"] != null)
+{
+    <div class="alert alert-success">@TempData["Messaggio"]</div>
+}
+@if (TempData["Errore"] != null)
+{
+    <div class="alert alert-danger">@TempData["Errore"]</div>
+}
+
+@if (Model.Noleggi.Count == 0)
+{
+    <p>Nessun noleggio in corso.</p>
+}
+else
+{
+    <table border="1" cellpadding="4">
+        <tr>
+            <th>N.</th>
+            <th>Utente</th>
+            <th>Libro</th>
+            <th>Dal</th>
+            <th>Scadenza</th>
+            <th></th>
+        </tr>
+        @foreach (var n in Model.Noleggi)
+        {
+            <tr>
+                <td>@n.IdNoleggio</td>
+                <td>@n.Cognome @n.Nome</td>
+                <td>@n.Titolo</td>
+                <td>@n.DataNoleggio.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @n.DataScadenza.ToString("dd/MM/yyyy")
+                    @*True o false calcolato nel modello Noleggio*@
+                    @if (n.InRitardo)
+                    {
+                        <div class="alert alert-danger">IN RITARDO</div>
+                    }
+                </td>
+                <td>
+                    <form method="post" asp-page-handler="Restituisci">
+                        <input type="hidden" name="idNoleggio" value="@n.IdNoleggio" />
+                        <button>Restituisci</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
 }
