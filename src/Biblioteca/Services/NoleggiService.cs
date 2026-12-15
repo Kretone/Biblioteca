@@ -122,7 +122,7 @@ namespace Biblioteca.Services
             SELECT n.IdNoleggio, u.Cognome, u.Nome, l.Titolo,
                 n.DataNoleggio, n.DataScadenza, n.DataRestituzione
             FROM dbo.Noleggi n
-            OIN dbo.Utenti u ON u.IdUtente = n.IdUtente
+            JOIN dbo.Utenti u ON u.IdUtente = n.IdUtente
             JOIN dbo.Libri  l ON l.IdLibro  = n.IdLibro
             WHERE n.DataRestituzione IS NULL
             ORDER BY n.DataScadenza");
