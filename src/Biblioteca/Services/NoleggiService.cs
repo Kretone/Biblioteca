@@ -13,20 +13,20 @@ namespace Biblioteca.Services
         {
             _db = db;
         }
-        // Catalogo con le copie libere calcolate: CopieDisponibili = CopieTotali - COUNT(n.IdNoleggio) con LEFT JOIN
-        public async Task<List<Libro>> GetCatalogo()
-        {
-            var conn = await _db.GetConnection();
-            var libri = await conn.QueryAsync<Libro>(@"
-                SELECT l.IdLibro, l.Titolo, l.Autore, l.CopieTotali,
-                       l.CopieTotali - COUNT(n.IdNoleggio) AS CopieDisponibili
-                FROM dbo.Libri l
-                LEFT JOIN dbo.Noleggi n
-                       ON n.IdLibro = l.IdLibro AND n.DataRestituzione IS NULL
-                GROUP BY l.IdLibro, l.Titolo, l.Autore, l.CopieTotali
-                ORDER BY l.Titolo");
-            return libri.ToList();
-        }
+        //// Catalogo con le copie libere calcolate: CopieDisponibili = CopieTotali - COUNT(n.IdNoleggio) con LEFT JOIN
+        //public async Task<List<Libro>> GetCatalogo()
+        //{
+        //    var conn = await _db.GetConnection();
+        //    var libri = await conn.QueryAsync<Libro>(@"
+        //        SELECT l.IdLibro, l.Titolo, l.Autore, l.CopieTotali,
+        //               l.CopieTotali - COUNT(n.IdNoleggio) AS CopieDisponibili
+        //        FROM dbo.Libri l
+        //        LEFT JOIN dbo.Noleggi n
+        //               ON n.IdLibro = l.IdLibro AND n.DataRestituzione IS NULL
+        //        GROUP BY l.IdLibro, l.Titolo, l.Autore, l.CopieTotali
+        //        ORDER BY l.Titolo");
+        //    return libri.ToList();
+        //}
 
         // Noleggia un libro. Restituisce null se è andato tutto bene, altrimenti il messaggio di errore
         public async Task<string?> Noleggia(int idUtente, int idLibro)
