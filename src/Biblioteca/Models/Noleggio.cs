@@ -9,8 +9,6 @@
         public DateTime DataNoleggio { get; set; }
         public DateTime DataScadenza { get; set; }
         public DateTime? DataRestituzione { get; set; }
-
-        // Calcolata: in ritardo se non restituito e la scadenza è passata
         public bool InRitardo => DataRestituzione == null && DataScadenza < DateTime.Today;
     }
 }
